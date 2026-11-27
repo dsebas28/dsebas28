@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="dsebas28 · Full Stack Developer">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050B18"/>
+      <stop offset="0.55" stop-color="#07142A"/>
+      <stop offset="1" stop-color="#041A22"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A3E635"/>
+      <stop offset="0.5" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+    <radialGradient id="orbA"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.55"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orbB"><stop offset="0" stop-color="#818CF8" stop-opacity="0.45"/><stop offset="1" stop-color="#818CF8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="orbC"><stop offset="0" stop-color="#A3E635" stop-opacity="0.35"/><stop offset="1" stop-color="#A3E635" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#1E3A5F" stroke-opacity="0.35" stroke-width="1"/>
+    </pattern>
+    <clipPath id="round"><rect width="1200" height="360" rx="22"/></clipPath>
+    <style>
+      .font { font-family: 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif; }
+      .orb-a { animation: driftA 14s ease-in-out infinite alternate; }
+      .orb-b { animation: driftB 17s ease-in-out infinite alternate; }
+      .orb-c { animation: driftC 12s ease-in-out infinite alternate; }
+      @keyframes driftA { from { transform: translate(0,0) } to { transform: translate(-140px, 40px) } }
+      @keyframes driftB { from { transform: translate(0,0) } to { transform: translate(120px, -30px) } }
+      @keyframes driftC { from { transform: translate(0,0) } to { transform: translate(60px, 50px) } }
+      .reveal { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+      .d1 { animation-delay: .15s } .d2 { animation-delay: .45s } .d3 { animation-delay: .75s } .d4 { animation-delay: 1.05s }
+      @keyframes rise { from { transform: translateY(10px) } to { transform: none } }
+      .cursor { animation: blink 1.1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0 } }
+      .shine { animation: sweep 6s ease-in-out infinite; }
+      @keyframes sweep { 0%, 55% { transform: translateX(-700px) skewX(-20deg) } 100% { transform: translateX(1400px) skewX(-20deg) } }
+      .pulse { animation: pulse 2.4s ease-in-out infinite; transform-origin: 1052px 92px; }
+      @keyframes pulse { 0%, 100% { opacity: .9 } 50% { opacity: .35 } }
+      @media (prefers-reduced-motion: reduce) {
+        .orb-a, .orb-b, .orb-c, .shine, .cursor, .pulse { animation: none }
+        .reveal { animation: none }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="1200" height="360" fill="url(#bg)"/>
+    <rect width="1200" height="360" fill="url(#grid)"/>
+    <circle class="orb-a" cx="980" cy="70" r="260" fill="url(#orbA)"/>
+    <circle class="orb-b" cx="200" cy="330" r="240" fill="url(#orbB)"/>
+    <circle class="orb-c" cx="640" cy="10" r="200" fill="url(#orbC)"/>
+
+    <!-- Fragmento de código decorativo -->
+    <g class="font" font-size="13" fill="#7DD3FC" fill-opacity="0.22" font-family="Consolas, 'Cascadia Code', monospace">
+      <text x="760" y="190">@Transactional</text>
+      <text x="760" y="210">public Appointment book(Slot slot) {</text>
+      <text x="790" y="230">doctors.lockForUpdate(slot.doctor());</text>
+      <text x="790" y="250">return appointments.save(slot.reserve());</text>
+      <text x="760" y="270">}</text>
+      <text x="760" y="300">final api = ref.watch(dioProvider);</text>
+      <text x="760" y="320">SELECT * FROM ventas WHERE fecha &gt;= :desde;</text>
+    </g>
+
+    <!-- Estado -->
+    <g class="font">
+      <rect x="980" y="74" width="182" height="36" rx="18" fill="#0B2540" stroke="#22D3EE" stroke-opacity=".35"/>
+      <circle class="pulse" cx="1000" cy="92" r="6" fill="#A3E635"/>
+      <text x="1014" y="97" font-size="14" font-weight="600" fill="#CFFAFE">9 proyectos públicos</text>
+    </g>
+
+    <!-- Texto principal -->
+    <g class="font">
+      <text class="reveal d1" x="72" y="104" font-size="18" font-weight="600" fill="#7DD3FC" letter-spacing="3">HOLA, SOY</text>
+      <text class="reveal d2" x="68" y="176" font-size="72" font-weight="800" fill="#F8FAFC" letter-spacing="-1.5">dsebas28<tspan class="cursor" fill="#22D3EE">_</tspan></text>
+      <text class="reveal d3" x="72" y="228" font-size="34" font-weight="700" fill="url(#title)">Full Stack Developer</text>
+      <text class="reveal d4" x="72" y="272" font-size="18" fill="#94A3B8">Construyo productos completos: de la base de datos a la interfaz,</text>
+      <text class="reveal d4" x="72" y="298" font-size="18" fill="#94A3B8">con pruebas, seguridad y documentación de verdad.</text>
+    </g>
+
+    <!-- Brillo que recorre el banner -->
+    <rect class="shine" x="0" y="0" width="160" height="360" fill="#FFFFFF" fill-opacity="0.035"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="22" fill="none" stroke="#22D3EE" stroke-opacity=".18"/>
+</svg>
